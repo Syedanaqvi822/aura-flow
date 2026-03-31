@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraFlow - Soft Wellness Companion for Mood, Journal & Goals</title>
+  <meta name="description" content="AuraFlow: Your soft pinkish space for mood tracking, daily journaling, goal setting, affirmations, and gentle self-care. Flow with pink & beige serenity.">
+  <meta name="keywords" content="wellness, mood tracker, journal, goals, affirmations, self-care, mental health, pink aesthetic, beige theme">
+  <meta name="author" content="AuraFlow Team">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href=".">
+  <!-- Open Graph -->
+  <meta property="og:title" content="AuraFlow - Soft Wellness Flow">
+  <meta property="og:description" content="Track moods, journal thoughts, set goals in a soft pink & beige sanctuary.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MzAiIHZpZXdCb3g9IjAgMCAxMjAwIDYzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNjAwIiBjeT0iMzE1IiByPSIyNTAiIGZpbGw9IiNGRkU0RTEiLz4KPGNpcmNsZSBjeD0iNjAwIiBjeT0iMzE1IiByPSIyNDAiIGZpbGw9IiNGRDE0RUMiIG9wYWNpdHk9IjAuOCIvPgo8L3N2Zz4K">
+  <meta property="og:url" content=".">
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AuraFlow">
+  <meta name="twitter:description" content="Soft pink wellness flow">
+  <meta name="twitter:image" content="data:image/svg+xml;base64,...">
+  <!-- PWA -->
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkF1cmFGbG93IiwKICAic2hvcnRfbmFtZSI6ICJBdXJhRmxvdyIsCiAgInN0YXJ0X3VybCI6ICIuaHRtbCIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI0ZGRTRFQTEiLAogICJ0aGVtZV9jb2xvciI6ICIjRkQ5QURDIiwKICAiaWNvbnMiOiBbXQp9">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNGRUQ0RTEiLz4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTIiIGZpbGw9IiNGRDFERTgiLz4KPC9zdmc+" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #F8F9FF;
+      --surface: #FFFFFF;
+      --accent-pink: #FADADD;
+      --accent-purple: #E0BBE4;
+      --accent-blue: #AED6F0;
+      --pink-primary: #FFB6C1;
+      --purple-primary: #D7BDE2;
+      --blue-primary: #BFD7EA;
+      --pink-soft: #FADADD;
+      --purple-soft: #E8DAEF;
+      --blue-soft: #D6EAF8;
+      --text: #2C3E50;
+      --text-sec: #5D6D7E;
+      --text-light: #A9A9A9;
+      --shadow: 0 25px 50px rgba(250, 218, 221, 0.15);
+      --shadow-lg: 0 35px 70px rgba(208, 187, 228, 0.25);
+      --border: rgba(250, 218, 221, 0.2);
+      --glass-bg: rgba(255, 255, 255, 0.25);
+      --glass-border: rgba(255, 255, 255, 0.18);
+    }
+    .dark {
+      --bg: #0F0F23;
+      --surface: #1A1A2E;
+      --accent-pink: #C084D9;
+      --accent-purple: #B794E7;
+      --accent-blue: #8CC0DE;
+      --pink-primary: #E879F9;
+      --purple-primary: #C084D9;
+      --blue-primary: #8CC0DE;
+      --pink-soft: #F472B6;
+      --purple-soft: #D8B4FE;
+      --blue-soft: #BFDBFE;
+      --text: #F1F5F9;
+      --text-sec: #CBD5E1;
+      --text-light: #94A3B8;
+      --shadow: 0 25px 50px rgba(0,0,0,0.8);
+      --shadow-lg: 0 35px 70px rgba(0,0,0,0.85);
+      --border: rgba(255,255,255,0.08);
+      --glass-bg: rgba(26,26,46,0.85);
+      --glass-border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 30%, var(--accent-pink) 70%, var(--bg) 100%);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .app { min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      font-size: 1.6rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--pink-primary), var(--purple-primary), var(--blue-primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header-actions { display: flex; gap: 1rem; align-items: center; }
+    .toggle-btn, .btn {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      backdrop-filter: blur(25px); position: relative; overflow: hidden;
+    }
+    .toggle-btn:hover, .btn:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { box-shadow: var(--shadow-lg); } 50% { box-shadow: 0 0 30px rgba(250,218,221,0.6); } }
+    main { flex: 1; padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; width: 100%; padding-bottom: 140px; }
+    .page { display: none; animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .page.active { display: block; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { text-align: center; padding: 5rem 2rem; }
+    h1 { font-size: clamp(3rem, 8vw, 6rem); font-weight: 200; margin: 0 0 1.5rem; letter-spacing: -0.03em; }
+    .tagline { font-size: 1.4rem; color: var(--text-sec); margin: 0 0 4rem; font-weight: 300; }
+    .cta {
+      background: linear-gradient(135deg, var(--pink-primary), var(--purple-soft), var(--blue-soft));
+      color: #5D4037; border: none; padding: 1.4rem 4rem; border-radius: 60px;
+      font-size: 1.2rem; font-weight: 600; cursor: pointer;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .cta::before {
+      content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: rgba(255,255,255,0.5);
+      border-radius: 50%; transform: translate(-50%,-50%); transition: width 0.6s, height 0.6s;
+    }
+    .cta:active::before { width: 300px; height: 300px; }
+    .cta:hover { transform: translateY(-6px) scale(1.03); animation: heartbeat 1.8s infinite; }
+    @keyframes heartbeat { 0%, 100% { transform: translateY(-6px) scale(1.03); } 50% { transform: translateY(-10px) scale(1.05); } }
+    .card {
+      background: var(--glass-bg); backdrop-filter: blur(30px);
+      border: 1px solid var(--glass-border); border-radius: 32px;
+      padding: 2.5rem; margin-bottom: 2rem; box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(250,218,221,0.1) 50%, transparent 70%);
+      transform: rotate(45deg); transition: transform 0.6s;
+    }
+    .card:hover::before { transform: rotate(45deg) translateX(20%) translateY(20%); }
+    .card:hover { transform: translateY(-12px) rotateX(2deg) rotateY(2deg); box-shadow: var(--shadow-lg); }
+    .grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .mood-select { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2rem; }
+    .mood-btn {
+      font-size: 3rem; background: none; border: none; cursor: pointer;
+      padding: 1rem; border-radius: 24px; transition: all 0.4s ease;
+      position: relative; overflow: hidden;
+    }
+    .mood-btn::before {
+      content: ''; position: absolute; inset: 0; background: var(--pink-soft); opacity: 0; border-radius: 24px;
+    }
+    .mood-btn:hover::before, .mood-btn.selected::before { opacity: 0.4; }
+    .mood-btn:hover, .mood-btn.selected {
+      transform: scale(1.25) rotate(5deg); box-shadow: var(--shadow-lg);
+      animation: bounce 0.6s ease;
+    }
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: scale(1.25) rotate(5deg); } 40% { transform: scale(1.35) rotate(0deg); } 60% { transform: scale(1.3) rotate(2deg); } }
+    .weekly-chart { display: flex; justify-content: space-around; align-items: flex-end; height: 120px; gap: 1rem; }
+    .bar-wrapper { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+    .bar {
+      width: 24px; border-radius: 12px 12px 4px 4px; transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+      min-height: 10px; position: relative; overflow: hidden;
+    }
+    .bar::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: shimmer 2s infinite; }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .bar-label { font-size: 0.75rem; color: var(--text-light); font-weight: 500; }
+    blockquote { font-size: 1.4rem; font-style: italic; text-align: center; margin: 0; color: var(--text-sec); line-height: 1.6; }
+    .btn-row { display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem; }
+    .btn { padding: 1rem 2rem; color: var(--text); font-weight: 500; text-decoration: none; position: relative; overflow: hidden; }
+    .btn:active { animation: ripple 0.6s linear; }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+    .streak { text-align: center; font-size: clamp(2.5rem, 12vw, 7rem); font-weight: 300; margin: 1.5rem 0; }
+    .streak-fire { animation: flicker 1.5s infinite; }
+    @keyframes flicker { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.1); } }
+    .progress { background: var(--glass-bg); height: 14px; border-radius: 8px; overflow: hidden; margin: 1.5rem 0; border: 1px solid var(--glass-border); }
+    .progress-bar {
+      height: 100%; background: linear-gradient(90deg, var(--pink-primary), var(--pink-soft));
+      border-radius: 8px; transition: width 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+      box-shadow: 0 0 20px currentColor; position: relative; overflow: hidden;
+    }
+    .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; bottom: 0; right: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); animation: shimmer 1.5s infinite; }
+    #goals-list { list-style: none; padding: 0; max-height: 320px; overflow-y: auto; }
+    #goals-list li {
+      display: flex; align-items: center; gap: 1rem; padding: 1.2rem;
+      background: var(--glass-bg); border-radius: 20px; margin-bottom: 1rem;
+      border: 1px solid var(--glass-border); transition: all 0.3s ease;
+    }
+    #goals-list li:hover { transform: translateX(4px); box-shadow: var(--shadow); }
+    #goals-list input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--pink-primary); transform: scale(1.1); }
+    .goal-del {
+      margin-left: auto; background: none; border: none; font-size: 1.3rem;
+      cursor: pointer; color: var(--text-light); border-radius: 50%;
+      width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+    }
+    .goal-del:hover { background: #FF9999; color: white; transform: rotate(90deg) scale(1.1); }
+    .add-goal { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .add-goal input {
+      flex: 1; padding: 1rem; border: 1px solid var(--glass-border); border-radius: 24px;
+      background: var(--glass-bg); color: var(--text); backdrop-filter: blur(15px);
+    }
+    .add-goal input:focus { outline: none; border-color: var(--pink-primary); box-shadow: 0 0 0 3px rgba(250,218,221,0.4); }
+    #journal-ta {
+      width: 100%; min-height: 240px; padding: 2rem; border: 1px solid var(--glass-border);
+      border-radius: 24px; background: var(--glass-bg); color: var(--text);
+      font-family: inherit; font-size: 1.1rem; resize: vertical; backdrop-filter: blur(15px);
+      transition: all 0.3s ease; margin-bottom: 1.5rem;
+    }
+    #journal-ta:focus {
+      outline: none; border-color: var(--pink-primary);
+      box-shadow: 0 0 0 3px rgba(250,218,221,0.4), var(--shadow);
+    }
+    .today-date { text-align: center; font-size: 1.2rem; color: var(--text-sec); margin-bottom: 1.5rem; font-weight: 500; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--glass-bg); backdrop-filter: blur(25px);
+      border-top: 1px solid var(--border); display: grid;
+      grid-template-columns: repeat(5, 1fr); padding: 1rem 0; z-index: 100;
+    }
+    @media (min-width: 768px) { .bottom-nav { display: none; } main { padding: 4rem 2rem; } }
+    .nav-btn {
+      border: none; background: none; color: var(--text-light); font-size: 1.6rem;
+      padding: 0.75rem; border-radius: 16px; cursor: pointer; transition: all 0.4s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 0.3rem; position: relative;
+    }
+    .nav-btn.active { color: var(--pink-primary); background: rgba(250,218,221,0.3); transform: scale(1.1); }
+    .nav-btn:hover { transform: scale(1.15) translateY(-4px); color: var(--pink-primary); animation: bounce 0.6s ease; }
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(15px); z-index: 200;
+      align-items: center; justify-content: center; padding: 2rem;
+      animation: fadeIn 0.4s ease;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: var(--glass-bg); backdrop-filter: blur(40px);
+      border: 1px solid var(--glass-border); border-radius: 40px;
+      padding: 3.5rem 3rem; width: 100%; max-width: 450px; text-align: center;
+      animation: modalSlide 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    @keyframes modalSlide { from { opacity: 0; transform: scale(0.8) translateY(50px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-content input { width: 100%; padding: 1.2rem; margin: 1.2rem 0; border: 1px solid var(--glass-border); border-radius: 24px; background: var(--surface); color: var(--text); font-size: 1.1rem; }
+    .modal-content input:focus { outline: none; border-color: var(--pink-primary); box-shadow: 0 0 0 3px rgba(250,218,221,0.4); }
+    .profile-grid { display: grid; gap: 2rem; }
+    @media (max-width: 767px) { main { padding: 1rem 1rem 140px; } }
+    #confetti-canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 300; }
+    .breathing-in { color: var(--pink-primary); font-size: 2rem; animation: breatheIn 4s infinite; }
+    .breathing-hold { color: var(--beige-primary); font-size: 2rem; animation: breatheHold 4s infinite 4s; }
+    .breathing-out { color: var(--pink-soft); font-size: 2rem; animation: breatheOut 4s infinite 11s; }
+    @keyframes breatheIn { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
+    @keyframes breatheHold { 0%, 100% { transform: scale(1.2); } 50% { transform: scale(1.25); } }
+    @keyframes breatheOut { 0% { transform: scale(1.2); } 100% { transform: scale(1); } }
+    .prompt-select { width: 100%; padding: 1rem; border: 1px solid var(--glass-border); border-radius: 20px; background: var(--glass-bg); color: var(--text); }
+  </style>
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AuraFlow",
+    "description": "Soft wellness companion app",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0"
+    }
+  }
+  </script>
+</head>
+<body class="light">
+  <canvas id="confetti-canvas"></canvas>
+  <div class="app" role="main" aria-label="AuraFlow App">
+    <header role="banner">
+      <div class="logo" aria-label="AuraFlow Logo">AuraFlow</div>
+      <div class="header-actions">
+        <button id="music-toggle" class="toggle-btn" title="Toggle ambient music" aria-label="Ambient music">🎶</button>
+        <button id="dark-toggle" class="toggle-btn" title="Toggle theme" aria-label="Dark mode">🌙</button>
+        <button id="profile-btn" class="toggle-btn" title="Profile" aria-label="User profile">👤</button>
+      </div>
+    </header>
+    <main>
+      <section id="home" class="page active" role="region" aria-label="Hero section">
+        <div class="hero">
+          <h1>AuraFlow</h1>
+          <p class="tagline">Soft pink sanctuary for mood, journal, goals & gentle flow 🌸✨</p>
+          <button class="cta" onclick="handleStart()" aria-label="Start your flow">Begin Flow</button>
+        </div>
+      </section>
+      <section id="dashboard" class="page" role="region" aria-label="Dashboard">
+        <div class="grid">
+          <div class="card">
+            <h3 aria-label="Mood selection">Today's Flow? 🌸</h3>
+            <div class="mood-select" id="mood-select" role="radiogroup" aria-label="Select mood"></div>
+            <div class="weekly-chart" id="weekly-chart" aria-label="Weekly mood chart"></div>
+            <button class="btn" onclick="showMoodHistory()" style="width:100%; margin-top:1rem;">Mood History 📊</button>
+          </div>
+          <div class="card">
+            <blockquote id="affirm" aria-label="Daily affirmation"></blockquote>
+            <div class="btn-row">
+              <button class="btn" onclick="newAffirm()">New Glow 💖</button>
+              <button class="btn" onclick="shareAffirm()">Share ✨</button>
+              <button class="btn" onclick="showBreathing()">Breathe 🌬️</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="streak" id="streak-display" aria-label="Streak counter">
+              <span id="streak-count">0</span> <span class="streak-fire">🌸</span>
+            </div>
+            <p style="text-align:center;color:var(--text-sec);">Soft consistency blooms ✨</p>
+            <button class="btn" onclick="exportData()" style="width:100%;">Export Aura 📤</button>
+          </div>
+          <div class="card">
+            <h3>Goals Glow 🎀</h3>
+            <div class="progress" aria-label="Goals progress"><div class="progress-bar" id="goals-progress"></div></div>
+            <span id="goals-perc" style="float:right;color:var(--text-sec);"></span>
+            <ul id="dash-goals" role="list" aria-label="Recent goals"></ul>
+            <div class="add-goal" style="display:none;">
+              <input id="dash-new-goal" placeholder="Tiny goal..." aria-label="Add quick goal">
+              <button class="btn" onclick="addDashGoal()">Add 🌟</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="journal" class="page" role="region" aria-label="Journal">
+        <div class="card" style="max-width:900px;margin:auto;">
+          <h2>Today's Petals 📖</h2>
+          <div class="today-date" id="journal-date" aria-label="Current date"></div>
+          <select id="journal-prompt" class="prompt-select" aria-label="Journal prompt">
+            <option value="">Free flow...</option>
+            <option value="3 things that made me smile today 🌸">3 smiles 🌸</option>
+            <option value="What I'm grateful for 💖">Grateful 💖</option>
+            <option value="One gentle intention for tomorrow ✨">Tomorrow ✨</option>
+            <option value="How my body feels right now 🕊️">Body scan 🕊️</option>
+          </select>
+          <textarea id="journal-ta" placeholder="Let pink petals of thoughts flow... 🌷" aria-label="Journal entry" role="textbox"></textarea>
+          <button class="cta" onclick="saveJournal()" style="width:100%;margin-top:1rem;" aria-label="Save journal">Save Petals 💕</button>
+        </div>
+      </section>
+      <section id="goals" class="page" role="region" aria-label="Goals">
+        <div class="card" style="max-width:700px;margin:auto;">
+          <h2>Manifesting Garden 🎀</h2>
+          <div class="progress" aria-label="Full goals progress"><div class="progress-bar" id="goals-progress-full"></div></div>
+          <span id="goals-perc-full"></span>
+          <ul id="goals-list" role="list" aria-label="Goals list"></ul>
+          <div class="add-goal">
+            <input id="new-goal" placeholder="Blooming intention..." aria-label="New goal">
+            <button class="btn" onclick="addGoal()">Plant ✨</button>
+          </div>
+        </div>
+      </section>
+      <section id="profile" class="page" role="region" aria-label="Profile">
+        <div class="grid profile-grid">
+          <div class="card">
+            <h3>Your Pink Aura 👩‍🦰</h3>
+            <p id="user-info">Welcome back ✨</p>
+            <button class="btn" onclick="logout()" style="background:var(--beige-primary);width:100%;">Soft logout 🌸</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-btn active" data-page="home" title="Home" aria-label="Home">🏠</button>
+      <button class="nav-btn" data-page="dashboard" title="Dashboard" aria-label="Dashboard">💕</button>
+      <button class="nav-btn" data-page="journal" title="Journal" aria-label="Journal">📖</button>
+      <button class="nav-btn" data-page="goals" title="Goals" aria-label="Goals">🎀</button>
+      <button class="nav-btn" data-page="profile" title="Profile" aria-label="Profile">👩‍🦰</button>
+    </nav>
+  </div>
+
+  <!-- Modals -->
+  <div id="login-modal" class="modal" role="dialog" aria-labelledby="login-title" aria-hidden="true">
+    <div class="modal-content">
+      <h2 id="login-title">Welcome to Pink Flow 🌸</h2>
+      <input id="login-email" type="email" placeholder="✨ your@email.com" aria-label="Email">
+      <input id="login-pass" type="password" placeholder="🌸 soft password" aria-label="Password">
+      <button class="cta" onclick="login()" style="width:100%;margin:1rem 0;" aria-label="Login">Enter Garden</button>
+      <button class="btn" onclick="guestLogin()" style="width:100%;" aria-label="Guest login">Guest Petals ✨</button>
+    </div>
+  </div>
+  <div id="breathing-modal" class="modal" role="dialog" aria-labelledby="breathe-title">
+    <div class="modal-content">
+      <h2 id="breathe-title">4-7-8 Breathing 🌬️</h2>
+      <div id="breathing-guide" style="font-size:2rem;font-weight:300;text-align:center;margin:2rem 0;"></div>
+      <button class="cta" onclick="closeBreathing()" style="width:100%;" aria-label="Stop breathing exercise">Done 💨</button>
+    </div>
+  </div>
+  <div id="mood-history-modal" class="modal" role="dialog" aria-labelledby="history-title">
+    <div class="modal-content" style="max-width:500px;">
+      <h2 id="history-title">Mood Garden 📈</h2>
+      <canvas id="mood-history-chart" width="400" height="200" aria-label="Mood history chart"></canvas>
+      <button class="btn" onclick="closeMoodHistory()" style="width:100%;margin-top:1rem;">Close 🌸</button>
+    </div>
+  </div>
+
+  <script>
+    // Enhanced JS with all features
+    let currentPage = 'home';
+    let currentUser = null;
+    let data = {};
+    let users = JSON.parse(localStorage.getItem('auraflow_users')) || {};
+    let currentAffirm = '';
+    let audioCtx, osc, gainNode;
+    let isMusicPlaying = false;
+    let confettiCanvas, ctx;
+    let breathingInterval;
+
+    const moods = {
+      '🌸': {value: 5, color: '#FFCCD5'},
+      '☁️': {value: 3, color: '#FFF8DC'},
+      '🌧️': {value: 2, color: '#FFE4E1'},
+      '⚡': {value: 1, color: '#FCE8D5'},
+      '💤': {value: 0, color: '#FDF2E9'}
+    };
+
+    const affirmations = [
+      "You bloom beautifully just as you are 🌸",
+      "Your soft energy is magnetic 💕",
+      "Every breath is a pink petal of peace ✨",
+      "You deserve all the gentle love 🕊️",
+      "Flow softly, shine brightly 🌟",
+      "Your heart garden grows with every moment 💖",
+      "Beige serenity wraps you in calm 🧡",
+      "Pink glow from within radiates out 🌺",
+      "You are a soft masterpiece in progress 🎀",
+      "Trust your petals to unfold naturally 🌷"
+    ];
+
+    const journalPrompts = [
+      "3 things that made me smile today 🌸",
+      "What I'm grateful for today 💖",
+      "One intention for tomorrow ✨",
+      "How does my body feel right now? 🕊️",
+      "A kind thought for myself 🌿"
+    ];
+
+    function init() {
+      confettiCanvas = document.getElementById('confetti-canvas');
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      ctx = confettiCanvas.getContext('2d');
+      document.querySelectorAll('.nav-btn, [data-page]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const page = e.currentTarget.dataset.page || e.currentTarget.getAttribute('data-page');
+          if (page) switchPage(page);
+        });
+      });
+      document.getElementById('dark-toggle').addEventListener('click', toggleDark);
+      document.getElementById('music-toggle').addEventListener('click', toggleMusic);
+      document.getElementById('profile-btn').addEventListener('click', () => switchPage('profile'));
+      window.addEventListener('resize', () => { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; });
+      renderMoodSelect();
+      loadUserData();
+    }
+
+    function loadUserData() {
+      const savedUser = localStorage.getItem('auraflow_current_user');
+      if (savedUser && users[savedUser]) {
+        currentUser = savedUser;
+        data = users[savedUser];
+        document.getElementById('user-info').textContent = `Welcome back, ${currentUser.split('@')[0] || 'petal'} 🌸`;
+        switchPage('dashboard');
+      } else {
+        showLogin();
+      }
+    }
+
+    function saveUsers() {
+      localStorage.setItem('auraflow_users', JSON.stringify(users));
+    }
+
+    function showLogin() {
+      document.getElementById('login-modal').classList.add('active');
+      document.getElementById('login-modal').setAttribute('aria-hidden', 'false');
+    }
+
+    function hideLogin() {
+      document.getElementById('login-modal').classList.remove('active');
+      document.getElementById('login-modal').setAttribute('aria-hidden', 'true');
+    }
+
+    function login() {
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      if (!email) return alert('Enter your petal email 🌸');
+      if (!users[email]) users[email] = { data: { moods: {}, journal: {}, goals: [], streak: 0 } };
+      currentUser = email;
+      data = users[email].data;
+      localStorage.setItem('auraflow_current_user', email);
+      saveUsers();
+      hideLogin();
+      loadData();
+      document.getElementById('user-info').textContent = `Welcome back, ${email.split('@')[0]} 🌸`;
+      switchPage('dashboard');
+    }
+
+    function guestLogin() {
+      currentUser = 'guest_' + Date.now();
+      data = { moods: {}, journal: {}, goals: [], streak: 0 };
+      users[currentUser] = { data };
+      localStorage.setItem('auraflow_current_user', currentUser);
+      saveUsers();
+      hideLogin();
+      document.getElementById('user-info').textContent = 'Guest petals blooming ✨';
+      switchPage('dashboard');
+    }
+
+    function logout() {
+      localStorage.removeItem('auraflow_current_user');
+      currentUser = null; data = {};
+      switchPage('home');
+      showLogin();
+    }
+
+    function handleStart() {
+      if (currentUser) switchPage('dashboard'); else showLogin();
+    }
+
+    function switchPage(page) {
+      if (!currentUser && page !== 'home') return showLogin();
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      document.querySelector('.nav-btn.active')?.classList.remove('active');
+      document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+      currentPage = page;
+      if (page === 'dashboard') {
+        newAffirm();
+        updateWeekly();
+        updateStreakDisplay();
+        renderDashGoals();
+        updateGoalsProgress();
+      } else if (page === 'journal') {
+        loadJournal();
+      } else if (page === 'goals') {
+        renderGoals();
+      }
+    }
+
+    function renderMoodSelect() {
+      const select = document.getElementById('mood-select');
+      select.innerHTML = Object.entries(moods).map(([emoji]) => 
+        `<button class="mood-btn" role="radio" aria-label="${emoji} mood" onclick="selectMood('${emoji}')">${emoji}</button>`
+      ).join('');
+    }
+
+    function selectMood(emoji) {
+      const today = new Date().toDateString();
+      data.moods[today] = emoji;
+      saveUsers();
+      document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.toggle('selected', btn.textContent === emoji));
+      updateWeekly();
+      updateStreak();
+      setTimeout(() => alert('Pink petal mood captured 💕'), 400);
+      createParticles(event.target);
+    }
+
+    function updateWeekly() {
+      const chart = document.getElementById('weekly-chart');
+      chart.innerHTML = '';
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const dateStr = d.toDateString();
+        const emoji = data.moods[dateStr];
+        const info = emoji ? moods[emoji] : {value: 0, color: '#FCE8D5'};
+        const height = info.value * 14 + 10;
+        chart.innerHTML += `
+          <div class="bar-wrapper">
+            <div class="bar" style="height:${height}px;background:${info.color};" title="${dateStr}: ${emoji || 'No mood'}"></div>
+            <small class="bar-label">${d.toLocaleDateString('en-US',{weekday:'short'})}</small>
+          </div>
+        `;
+      }
+    }
+
+    function newAffirm() {
+      currentAffirm = affirmations[Math.floor(Math.random() * affirmations.length)];
+      document.getElementById('affirm').textContent = currentAffirm;
+    }
+
+    function shareAffirm() {
+      const text = `${currentAffirm}\n\n~ AuraFlow pink glow 🌸`;
+      navigator.clipboard.writeText(text).then(() => alert('Pink vibe copied! Share your glow 💕'));
+    }
+
+    function showBreathing() {
+      document.getElementById('breathing-modal').classList.add('active');
+      startBreathing();
+    }
+
+    function closeBreathing() {
+      document.getElementById('breathing-modal').classList.remove('active');
+      clearInterval(breathingInterval);
+    }
+
+    function startBreathing() {
+      const guide = document.getElementById('breathing-guide');
+      let phase = 0;
+      breathingInterval = setInterval(() => {
+        if (phase === 0) {
+          guide.textContent = 'Inhale... 🌸 (4s)';
+          guide.className = 'breathing-in';
+        } else if (phase === 1) {
+          guide.textContent = 'Hold... 💨 (7s)';
+          guide.className = 'breathing-hold';
+        } else {
+          guide.textContent = 'Exhale... 🌿 (8s)';
+          guide.className = 'breathing-out';
+        }
+        phase = (phase + 1) % 3;
+      }, 4000);
+    }
+
+    function showMoodHistory() {
+      document.getElementById('mood-history-modal').classList.add('active');
+      drawMoodHistoryChart();
+    }
+
+    function closeMoodHistory() {
+      document.getElementById('mood-history-modal').classList.remove('active');
+    }
+
+    function drawMoodHistoryChart() {
+      const canvas = document.getElementById('mood-history-chart');
+      const ctx2 = canvas.getContext('2d');
+      ctx2.clearRect(0,0,canvas.width,canvas.height);
+      // Simple line chart for last 30 days avg mood
+      const days = 30;
+      let totalMood = 0, count = 0;
+      for (let i = 0; i < days; i++) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const mood = data.moods[d.toDateString()];
+        if (mood) {
+          totalMood += moods[mood].value;
+          count++;
+        }
+      }
+      const avg = count ? totalMood / count : 0;
+      // Draw gauge-like
+      ctx2.beginPath();
+      ctx2.arc(200,100,80, Math.PI * 1.5, Math.PI * 1.5 + (avg / 5 * Math.PI * 2), false);
+      ctx2.lineWidth = 20;
+      ctx2.strokeStyle = '#FFCCD5';
+      ctx2.stroke();
+      ctx2.fillStyle = '#5D4037';
+      ctx2.font = 'bold 24px sans-serif';
+      ctx2.textAlign = 'center';
+      ctx2.fillText(`${Math.round(avg*20)}%`, 200, 120);
+      ctx2.fillText('Avg Glow', 200, 160);
+    }
+
+    function updateStreak() {
+      data.streak++;
+      if (data.streak % 7 === 0 || data.streak % 30 === 0) {
+        launchConfetti();
+        alert(`Milestone petals! ${data.streak} day glow 🌸✨`);
+      }
+      updateStreakDisplay();
+      saveUsers();
+    }
+
+    function updateStreakDisplay() {
+      document.getElementById('streak-count').textContent = data.streak;
+    }
+
+    function loadJournal() {
+      const today = new Date().toDateString();
+      document.getElementById('journal-date').textContent = `Petals of ${today}`;
+      const ta = document.getElementById('journal-ta');
+      ta.value = data.journal[today] || '';
+      const prompt = document.getElementById('journal-prompt');
+      prompt.onchange = () => { if (prompt.value) ta.value = prompt.value + '\n\n'; };
+    }
+
+    function saveJournal() {
+      const today = new Date().toDateString();
+      data.journal[today] = document.getElementById('journal-ta').value;
+      saveUsers();
+      updateStreak();
+      alert('Petals saved in your pink garden 💕');
+    }
+
+    function renderGoals() {
+      const list = document.getElementById('goals-list');
+      const percEl = document.getElementById('goals-perc-full');
+      const bar = document.getElementById('goals-progress-full');
+      const done = data.goals.filter(g => g.completed).length;
+      const total = data.goals.length;
+      const perc = total ? Math.round((done / total) * 100) : 0;
+      list.innerHTML = data.goals.map((g, i) => `
+        <li role="listitem">
+          <input type="checkbox" ${g.completed ? 'checked' : ''} onchange="toggleGoal(${i})" aria-label="Toggle ${g.text}">
+          <span style="${g.completed ? 'text-decoration:line-through;opacity:0.7;' : ''}">${g.text}</span>
+          <button class="goal-del" onclick="deleteGoal(${i})" aria-label="Delete goal">✕</button>
+        </li>
+      `).join('') || '<li style="color:var(--text-light);">Plant your first intention 🌱</li>';
+      percEl.textContent = `${perc}% blooming`;
+      bar.style.width = `${perc}%`;
+      updateGoalsProgress();
+    }
+
+    function toggleGoal(i) {
+      data.goals[i].completed = !data.goals[i].completed;
+      renderGoals();
+      updateStreak();
+      saveUsers();
+    }
+
+    function deleteGoal(i) {
+      data.goals.splice(i, 1);
+      renderGoals();
+      saveUsers();
+    }
+
+    function addGoal() {
+      const input = document.getElementById('new-goal');
+      const text = input.value.trim();
+      if (text) {
+        data.goals.push({text, completed: false});
+        input.value = '';
+        renderGoals();
+        saveUsers();
+        createParticles(input);
+      }
+    }
+
+    function renderDashGoals() {
+      const list = document.getElementById('dash-goals');
+      const recent = data.goals.slice(-3);
+      list.innerHTML = recent.map((g, i) => `
+        <li role="listitem" style="font-size:0.95rem;">
+          <input type="checkbox" ${g.completed ? 'checked' : ''} onchange="toggleDashGoal(${data.goals.length-3+i})">
+          <span style="${g.completed ? 'text-decoration:line-through;opacity:0.7;' : ''}">${g.text}</span>
+        </li>
+      `).join('') || '<li style="color:var(--text-light);">Plant goals to see garden glow 🌸</li>';
+      document.querySelector('.add-goal').style.display = data.goals.length < 3 ? 'flex' : 'none';
+    }
+
+    function toggleDashGoal(globalI) {
+      toggleGoal(globalI);
+      renderDashGoals();
+    }
+
+    function addDashGoal() {
+      const input = document.getElementById('dash-new-goal');
+      const text = input.value.trim();
+      if (text) {
+        data.goals.push({text, completed: false});
+        input.value = '';
+        renderDashGoals();
+        updateGoalsProgress();
+        saveUsers();
+      }
+    }
+
+    function updateGoalsProgress() {
+      const done = data.goals.filter(g => g.completed).length;
+      const total = data.goals.length;
+      const perc = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('goals-perc').textContent = `${perc}%`;
+      document.getElementById('goals-progress').style.width = `${perc}%`;
+    }
+
+    function loadData() {
+      updateStreakDisplay();
+      updateGoalsProgress();
+      renderDashGoals();
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle('dark');
+      document.getElementById('dark-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    function toggleMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      isMusicPlaying = !isMusicPlaying;
+      const btn = document.getElementById('music-toggle');
+      btn.style.animation = 'none';
+      setTimeout(() => btn.style.animation = '', 10);
+      btn.style.transform = 'scale(0.9) rotate(180deg)';
+      setTimeout(() => btn.style.transform = '', 200);
+      if (isMusicPlaying) {
+        osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+        gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.02, audioCtx.currentTime + 0.8);
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+        btn.title = 'Pause pink ambiance';
+      } else {
+        if (gainNode) {
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.2);
+          osc.stop(audioCtx.currentTime + 1.2);
+        }
+        btn.title = 'Play pink ambiance';
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#FFCCD5', '#FFE4E1', '#FCE8D5', '#FDF2E9', '#FADADD'];
+      const confetti = [];
+      for (let i = 0; i < 100; i++) {
+        confetti.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -100,
+          vx: (Math.random() - 0.5) * 10,
+          vy: Math.random() * 5 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: Math.random() * 5 + 3,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+      let animId;
+      function animate() {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confetti.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.1;
+          p.rotation += p.rotSpeed;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+          ctx.restore();
+          if (p.y > confettiCanvas.height) confetti.splice(i, 1);
+        });
+        if (confetti.length) animId = requestAnimationFrame(animate);
+        else cancelAnimationFrame(animId);
+      }
+      animate();
+    }
+
+    function createParticles(el) {
+      const rect = el.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          const spark = document.createElement('div');
+          spark.style.cssText = `
+            position:fixed; left:${rect.left + Math.random()*rect.width}px; top:${rect.top + Math.random()*rect.height}px;
+            width:6px; height:6px; background:${moods[Object.keys(moods)[Math.floor(Math.random()*5)]]?.color || '#FFCCD5'};
+            border-radius:50%; pointer-events:none; z-index:250;
+            animation: particle 1s ease-out forwards;
+          `;
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 1000);
+        }, i * 50);
+      }
+    }
+
+    function exportData() {
+      const exportData = { user: currentUser, data };
+      const blob = new Blob([JSON.stringify(exportData, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `auraflow_${currentUser || 'guest'}_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Add ripple effect to buttons
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        ripple.style.cssText = `
+          position:absolute; border-radius:50%; background:rgba(255,255,255,0.6);
+          transform:translate(${x}px,${y}px) scale(0); width:${size}px; height:${size}px;
+          animation: ripple 0.6s linear;
+        `;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+
+
+    init();
+  </script>
+</body>
+</html>
